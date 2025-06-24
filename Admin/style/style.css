@@ -1,0 +1,117 @@
+﻿
+.header-main ul li a {
+    text-decoration: none;
+}
+
+.header-main ul li {
+    list-style: none;
+    left: 0;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.5);
+    transition: 0.3s ease;
+}
+
+    header.hide {
+        transform: translatey(-100%);
+    }
+
+nav .nav-logo a {
+    color: black;
+    background-color: #ffffff;
+    font-weight: 700;
+    font-size: 31px;
+    padding: 5px 0;
+}
+
+nav {
+    display: flex;
+    padding: 10px 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+    background-color: #ffffff;
+}
+
+    nav .header-main {
+        margin-bottom: 10px;
+        display: block;
+        position: absolute;
+        top: 0px;
+        left: -100%;
+        overflow-y: auto;
+        width: 18em;
+        height: 100vh;
+        transition: all 0.10s ease;
+        border: none;
+        background: transparent;
+        background-color: #ffffff;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.5);
+    }
+
+    nav.active .header-main {
+        left: 0;
+    }
+
+    nav .header-main ul li {
+        left: 0;
+    }
+
+        nav .header-main ul li a {
+            display: block;
+            padding: 10px 10px;
+            margin: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            color: black;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+            nav .header-main ul li a:hover {
+                color: var(--hover-txt-color);
+                border-radius: 5px;
+                box-shadow: 0 2px 7px rgba(0, 0, 0, 0.5);
+            }
+
+
+.searchBox {
+    display: flex;
+    font-size: 30px;
+    align-items: center;
+    justify-content: center;
+    padding-right: 20px;
+}
+
+    .searchBox i {
+        display: block;
+        padding-right: 25px;
+        position: absolute;
+        top: 19px;
+        font-size: 30px;
+        color: var(--header);
+        cursor: pointer;
+        background-color: var(--nav-color);
+    }
+
+        .searchBox i.close {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+    .searchBox.active i.close {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .searchBox.active i.open {
+        opacity: 0;
+        pointer-events: none;
+    }

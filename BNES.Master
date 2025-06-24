@@ -1,0 +1,339 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="BNES.master.cs" Inherits="BNES.BNES" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Responsive Layout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/css">
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #1f2a44;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .custom-header {
+            background: #ffffff;
+            box-shadow: 2px 2px 7px rgba(0,0,0,0.255);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: #1f2a44 !important;
+            display: flex;
+            align-items: center;
+        }
+
+            .navbar-brand > img {
+                height: 40px;
+                margin-right: 0.75rem;
+            }
+
+        ul .nav-item {
+            padding-right: 25px;
+        }
+
+        .nav-link {
+            color: #1f2a44 !important;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0 10px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: 0;
+                left: 50%;
+                background: linear-gradient(90deg, #0a6c74, #1e90ff);
+                transition: width 0.3s ease;
+                transform: translateX(-50%);
+            }
+
+            .nav-link:hover::after,
+            .nav-link.active::after {
+                width: 50%;
+            }
+
+            .nav-link:hover,
+            .nav-link.active {
+                color: #0a6c74 !important;
+            }
+
+        #log {
+            background: linear-gradient(90deg, #0a6c74, #1e90ff);
+            color: #ffffff;
+            border-radius: 5px;
+            padding: 0.3rem 0.8rem;
+            font-weight: 500;
+            font-size: 1rem;
+            border: none;
+            transition: background 0.3s ease;
+        }
+
+            #log:hover {
+                background: linear-gradient(90deg, #085a60, #1a80e6);
+                color: #ffffff;
+            }
+
+
+
+        .custom-footer {
+            color: #ffffff;
+            padding: 3rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .custom-footer::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 50px;
+            }
+
+
+
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+                .navbar-brand > img {
+                    height: 32px;
+                }
+
+            .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.95rem;
+            }
+
+            #log {
+                padding: 0.5rem 1.25rem;
+                font-size: 0.9rem;
+            }
+
+
+            .content-container {
+                padding: 2rem 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .social-icons a {
+                font-size: 1.25rem;
+                margin-right: 1rem;
+            }
+        }
+    </style>
+    <style>
+        .custom-footer {
+            background: linear-gradient(135deg, #2A4D6E 0%, #3A6D8C 100%);
+            padding-top: 10vh;
+        }
+
+            .custom-footer h5 {
+                font-size: 18px;
+                margin-bottom: 15px;
+                font-weight: bold;
+            }
+
+            .custom-footer p {
+                font-size: 14px;
+                line-height: 1.6;
+                margin: 0;
+            }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .footer-links a:hover {
+                color: #FFD700;
+            }
+
+        .social-icons a {
+            color: white;
+            margin-right: 15px;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+            .social-icons a:hover {
+                color: #FFD700;
+            }
+
+        .footer-contact p {
+            margin-bottom: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+            .footer-bottom p {
+                margin: 0;
+            }
+
+        @media (max-width: 768px) {
+            .custom-footer .col-md-4, .custom-footer .col-md-2, .custom-footer .col-md-3 {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Header -->
+        <header class="custom-header">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container">
+                    <a class="navbar-brand" href="default.aspx">
+                        <div class="logo" style="font-weight: 650;">📚 Book<span style="background: linear-gradient(to bottom, #3A6D8C, #2A4D6E); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 650;">Share</span></div>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto align-items-center">
+                            <li class="nav-item">
+                                <a class="nav-link" href="default.aspx">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="AboutUs.aspx">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.aspx">Contact</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="ipfs_file.aspx">IPFS</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="login.aspx" id="log" class="btn btn-get-started ms-2">Login</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="container">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        <div onclick="togglePopup()"
+            style="position: fixed; bottom: 20px; right: 20px; cursor: pointer; background-color: cornflowerblue; color: white; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 28px; transition: transform 0.3s ease, background-color 0.3s ease; z-index: 1001;"
+            onmouseover="this.style.backgroundColor='#6495ed'; this.style.transform='scale(1.1)';"
+            onmouseout="this.style.backgroundColor='cornflowerblue'; this.style.transform='scale(1)';">
+            <i class="bi bi-chat-square-dots"></i>
+        </div>
+
+        <!-- Chatbot Popup -->
+        <div id="chatPopup"
+            style="display: none; position: fixed; bottom: 80px; right: 20px; width: 320px; background: #4169e1; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); padding: 15px; z-index: 1000; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="margin: 0; font-size: 16px; color: #ffffff; font-family: 'Arial', sans-serif;">Chat with RAS Bot</h3>
+                <span onclick="togglePopup()"
+                    style="cursor: pointer; font-size: 18px; color: #ffffff; transition: color 0.3s ease;"
+                    onmouseover="this.style.color='#d3d3d3';"
+                    onmouseout="this.style.color='#ffffff';">✖</span>
+            </div>
+            <iframe
+                src="https://studio.pickaxe.co/_embed/RAS_DXAFC?d=deployment-d866ae1c-a996-424a-a274-c805e3d12fdc"
+                style="width: 100%; height: 400px; max-width: 700px; border-radius: 4px;"
+                frameborder="0"></iframe>
+        </div>
+
+        <footer class="custom-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <h5>About Us</h5>
+                        <p class="footer-contact">A peer-to-peer book and note exchange system lets users share, trade, or lend books and study notes directly, promoting affordable access, collaboration, and sustainability through a secure, user-friendly platform.</p>
+                    </div>
+                    <div class="col-md-2 mb-4 mb-md-0">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="default.aspx">Home</a></li>
+                            <li><a href="AboutUs.aspx">About</a></li>
+                            <li><a href="login.aspx">Get Started</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <h5>Services</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="login.aspx">Note Exchange</a></li>
+                            <li><a href="login.aspx">Collaborate</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Connect With Us</h5>
+                        <div class="social-icons">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                        <div class="footer-contact mt-3">
+                            <p><i class="bi bi-envelope"></i>infobnes@gmail.com</p>
+                            <p><i class="bi bi-phone"></i>+977-9812660909</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 BNES CraftedBy: <span style="font-weight: 600">RAS</span></p>
+                </div>
+            </div>
+        </footer>
+    </form>
+    <script>
+        function togglePopup() {
+            var popup = document.getElementById("chatPopup");
+            popup.style.display = (popup.style.display === "block") ? "none" : "block";
+        }
+</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const currentPath = window.location.pathname.split('/').pop().toLowerCase() || 'default.aspx';
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href').toLowerCase();
+                if (href === currentPath) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
